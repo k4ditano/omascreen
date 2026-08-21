@@ -58,6 +58,23 @@ Bind that to a key and you have a record button. To jump straight into a video:
 omarchy-shell shell summon k4ditano.omascreen '{"video":"/path/to/clip.mp4"}'
 ```
 
+## Remove
+
+```bash
+omarchy plugin remove k4ditano.omascreen
+```
+
+That takes the plugin away and nothing else. **Your files are left alone on
+purpose**: recordings, renders and projects live next to your videos, and a
+plugin has no business deleting them on its way out.
+
+The only thing it leaves behind is its own settings, thirteen lines you can
+delete by hand if you want a clean slate:
+
+```bash
+rm -rf ~/.local/state/omarchy/omascreen
+```
+
 ## Requirements
 
 Needed:
