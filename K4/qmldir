@@ -1,0 +1,17 @@
+singleton Paths 1.0 Paths.qml
+Process 1.0 Process.qml
+Ipc 1.0 Ipc.qml
+singleton Sistema 1.0 Sistema.qml
+Ventana 1.0 Ventana.qml
+PorPantalla 1.0 PorPantalla.qml
+Atajo 1.0 Atajo.qml
+Cargador 1.0 Cargador.qml
+Plugin 1.0 Plugin.qml
+Aparicion 1.0 Aparicion.qml
+Boton 1.0 Boton.qml
+Glifo 1.0 Glifo.qml
+Baldosa 1.0 Baldosa.qml
+Estela 1.0 Estela.qml
+Desplazador 1.0 Desplazador.qml
+FocoInicial 1.0 FocoInicial.qml
+singleton Tema 1.0 Tema.qml

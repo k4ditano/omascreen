@@ -1,0 +1,12 @@
+
+singleton Theme 1.0 Theme.qml
+singleton Idioma 1.0 Idioma.qml
+IslandLabel 1.0 IslandLabel.qml
+IconGlyph 1.0 IconGlyph.qml
+MediaButton 1.0 MediaButton.qml
+K4Plugin 1.0 K4Plugin.qml
+FadeIn 1.0 FadeIn.qml
+FocoInicial 1.0 FocoInicial.qml
+IslandCursor 1.0 IslandCursor.qml
+IslandScrollBar 1.0 IslandScrollBar.qml
+IslandTile 1.0 IslandTile.qml

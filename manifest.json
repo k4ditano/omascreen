@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "k4ditano.omascreen",
+  "name": "Omascreen",
+  "version": "1.0.0",
+  "author": "k4ditano",
+  "license": "MIT",
+  "description": "Record your screen and cut it into a finished video — capture, timeline, layers, subtitles and render, all inside the shell.",
+  "kinds": [
+    "overlay"
+  ],
+  "keepLoaded": true,
+  "entryPoints": {
+    "overlay": "Overlay.qml"
+  }
+}

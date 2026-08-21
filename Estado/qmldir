@@ -1,0 +1,10 @@
+
+singleton Rutas 1.0 Rutas.qml
+singleton Settings 1.0 Settings.qml
+singleton Island 1.0 Island.qml
+singleton Modulos 1.0 Modulos.qml
+singleton Archivos 1.0 Archivos.qml
+singleton Ventanas 1.0 Ventanas.qml
+singleton Captura 1.0 Captura.qml
+singleton Editor 1.0 Editor.qml
+EditorProcesos 1.0 EditorProcesos.qml
