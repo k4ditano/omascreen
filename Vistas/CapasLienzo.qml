@@ -719,6 +719,8 @@ Item {
                 id: rotuloMedida
                 visible: false
                 text: capa.modelData.texto || ""
+                //  Mide lo mismo que se pinta, así que el formato también.
+                textFormat: Text.PlainText
                 font.family: fuenteRotulos.name
                 font.pixelSize: Math.max(6, capa.tamTexto)
                 renderType: Text.NativeRendering
@@ -745,6 +747,11 @@ Item {
                 y: capa.relleno
                 text: (capa.modelData.texto || "")
                     .substring(0, capa.letrasVisibles)
+                //  El rótulo del usuario, tal cual lo escribió. El render lo
+                //  quema con `drawtext`, que es literal; si aquí se
+                //  interpretara, la previa enseñaría una cosa y el fichero
+                //  otra —además de poder salir a la red a por una imagen—.
+                textFormat: Text.PlainText
                 color: capa.modelData.color || "#ffffff"
                 //  La misma tipografía que le pasa el grafo a ffmpeg, cargada del
                 //  mismo fichero. Sin esto el ancho del rótulo en la previa no

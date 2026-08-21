@@ -169,6 +169,9 @@ Rectangle {
         anchors.verticalCenter: parent.verticalCenter
         visible: bloque.etiqueta.length > 0 && bloque.width > implicitWidth + 12
         text: bloque.etiqueta
+        //  La etiqueta es el nombre de la capa, y el de una capa de audio es el
+        //  de su FICHERO: lo pone quien tenga el disco, no nosotros.
+        textFormat: Text.PlainText
         color: bloque.elegido ? Theme.islandBg : Theme.ink
         font.family: Theme.uiFont
         font.pixelSize: 9
