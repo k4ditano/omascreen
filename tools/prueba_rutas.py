@@ -25,6 +25,11 @@ import io, os, re, sys
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+#  El mismo fichero vale en los dos repos: el editor vive en `Estado/` en
+#  Omascreen y en `services/` en k4, y lo único que cambia es el nombre de la
+#  carpeta. Manteniéndolo idéntico, un arreglo en uno se copia al otro tal cual.
+QML = "Estado" if os.path.isdir(os.path.join(RAIZ, "Estado")) else "services"
+
 
 def leer(rel):
     with io.open(os.path.join(RAIZ, rel), encoding="utf-8") as f:
@@ -56,16 +61,16 @@ def sondeos_con_reloj(fallos):
 
 def id_higienizado(fallos):
     """El id de una capa no entra crudo en un nombre de fichero."""
-    t = leer("Estado/Editor.qml")
+    t = leer(QML + "/Editor.qml")
     for m in re.finditer(r'"previa-"\s*\+\s*([A-Za-z0-9_.]+)', t):
         if "nombreSeguro" not in t[max(0, m.start() - 40):m.end() + 40]:
-            fallos.append("Estado/Editor.qml:%d  el id entra crudo en el "
+            fallos.append(QML + "/Editor.qml:%d  el id entra crudo en el "
                           "nombre del fichero (usa nombreSeguro)"
                           % (t[:m.start()].count("\n") + 1))
     if "nombreSeguro" not in t:
-        fallos.append("Estado/Editor.qml  falta nombreSeguro()")
-    if "--dentro" not in leer("Estado/EditorProcesos.qml"):
-        fallos.append("Estado/EditorProcesos.qml  la limpieza no dice "
+        fallos.append(QML + "/Editor.qml  falta nombreSeguro()")
+    if "--dentro" not in leer(QML + "/EditorProcesos.qml"):
+        fallos.append(QML + "/EditorProcesos.qml  la limpieza no dice "
                       "`--dentro`, así que nadie confina la salida")
 
 
@@ -74,9 +79,9 @@ def plan_revisado(fallos):
     t = leer("tools/editar.py")
     if "revisar_rutas(plan" not in t:
         fallos.append("tools/editar.py  cargar() no llama a revisar_rutas()")
-    q = leer("Estado/Editor.qml")
+    q = leer(QML + "/Editor.qml")
     if "esRutaLocal(fuentes[0].ruta)" not in q:
-        fallos.append("Estado/Editor.qml  la ruta del plan se adopta sin "
+        fallos.append(QML + "/Editor.qml  la ruta del plan se adopta sin "
                       "comprobar que es local")
 
 
